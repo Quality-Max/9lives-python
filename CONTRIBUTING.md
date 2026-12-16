@@ -7,7 +7,7 @@ The Python CLI is in maintenance mode. Send new CLI features and framework devel
 ## Dev setup
 
 ```bash
-git clone https://github.com/Quality-Max/9lives && cd 9lives
+git clone https://github.com/Quality-Max/9lives-python && cd 9lives-python
 uv sync --extra all          # or: pip install -e '.[all]'
 uv run pytest                # unit tests — pure, no network, fast
 uv run ruff check src tests && uv run ruff format --check src tests
@@ -31,6 +31,8 @@ Node ≥ 18 is needed only for running actual Playwright specs (`9lives run` / `
 
 ## Releasing (maintainers)
 
-Tag `vX.Y.Z` → CI publishes to PyPI and cuts a GitHub release. Keep the `v1` major tag on the latest compatible commit for `uses: quality-max/9lives/action@v1`.
+Before publishing, verify that the [PyPI trusted publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) names the renamed repository `Quality-Max/9lives-python` and the correct workflow and environment.
+
+Tag `vX.Y.Z` → CI publishes to PyPI and cuts a GitHub release. Keep the `v1` major tag on the latest compatible commit for `uses: quality-max/9lives-python/action@v1`.
 
 Maintenance releases must preserve the Python entry points, MCP protocol, and existing Action/hook behavior. Do not remove the `9l` alias, automatically download or invoke Go, or redirect Python commands to another engine in a maintenance release. Announce any later breaking transition separately. Retain the pinned Python sources used by the Go runner's differential compatibility tests.

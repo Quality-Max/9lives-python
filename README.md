@@ -4,6 +4,9 @@
 
 **Status: Python CLI in maintenance mode.** New Playwright projects should use the [9lives Go runner](https://github.com/Quality-Max/9lives-runner). New CLI features belong there; this package continues to receive security, correctness, and compatibility fixes for existing workflows. There is no Python removal date yet.
 
+**GitHub Actions users:** after the repository rename, update workflows to
+`uses: quality-max/9lives-python/action@v1`. GitHub [does not redirect action references](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository).
+
 Read the [migration guide](docs/MIGRATING_TO_GO.md) for installation, command differences, and workflows that still need Python. Both packages provide `9l`; use `9lives` or `python -m ninelives.cli` to select Python explicitly.
 
 **Your tests have nine lives. Your afternoon should, too.** QualityMax and 9lives were built without any external funding. Our ambition is to become a leading name in modern test automation, with practical AI and results you can verify.
@@ -152,7 +155,7 @@ Every Python heal appends a line to `.9lives/history.jsonl` next to the spec —
 ## In CI: the GitHub Action
 
 ```yaml
-- uses: quality-max/9lives/action@v1
+- uses: quality-max/9lives-python/action@v1
   with:
     specs: "tests/**/*.spec.ts"
     anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

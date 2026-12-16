@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref }}   # needed for commit-healed
-      - uses: quality-max/9lives/action@v1
+      - uses: quality-max/9lives-python/action@v1
         with:
           specs: "tests/**/*.spec.ts"
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
