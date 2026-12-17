@@ -38,7 +38,7 @@ all = ["anthropic>=0.40", "openai>=1.50"]
 
 [project.urls]
 Homepage = "https://9lives.run"
-Repository = "https://github.com/Quality-Max/9lives"
+Repository = "https://github.com/Quality-Max/9lives-python"
 
 [tool.hatch.version]
 path = "src/ninelives/__init__.py"

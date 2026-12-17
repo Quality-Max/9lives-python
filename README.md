@@ -7,6 +7,8 @@
 **GitHub Actions users:** after the repository rename, update workflows to
 `uses: quality-max/9lives-python/action@v1`. GitHub [does not redirect action references](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository).
 
+**Pre-commit users:** set the hook repository to `https://github.com/Quality-Max/9lives-python` in `.pre-commit-config.yaml`. Keep your existing Python revision.
+
 Read the [migration guide](docs/MIGRATING_TO_GO.md) for installation, command differences, and workflows that still need Python. Both packages provide `9l`; use `9lives` or `python -m ninelives.cli` to select Python explicitly.
 
 **Your tests have nine lives. Your afternoon should, too.** QualityMax and 9lives were built without any external funding. Our ambition is to become a leading name in modern test automation, with practical AI and results you can verify.
@@ -136,7 +138,7 @@ As a [pre-commit](https://pre-commit.com) hook — heal (or just run) changed sp
 
 ```yaml
 repos:
-  - repo: https://github.com/Quality-Max/9lives
+  - repo: https://github.com/Quality-Max/9lives-python
     rev: v0.2.1
     hooks:
       - id: 9lives-heal   # heals drifted selectors in place; assertion failures still block

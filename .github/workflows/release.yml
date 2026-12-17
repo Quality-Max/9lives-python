@@ -1,6 +1,6 @@
-# Release for the standalone Quality-Max/9lives repo.
+# Release for the standalone Quality-Max/9lives-python repo.
 # Requires PyPI Trusted Publishing configured for the 9lives project
-# (PyPI → project → Publishing → add GitHub publisher: Quality-Max/9lives,
+# (PyPI → project → Publishing → add GitHub publisher: Quality-Max/9lives-python,
 # workflow release.yml, environment pypi). No token secrets needed.
 name: release
 
@@ -49,7 +49,7 @@ jobs:
             dist/*.whl dist/*.tar.gz dist/*.sigstore* *.cdx.json
 
   action-major-tag:
-    # Keep `uses: quality-max/9lives/action@v1` pointing at the newest v1.x.y
+    # Keep `uses: quality-max/9lives-python/action@v1` pointing at the newest v1.x.y
     runs-on: ubuntu-latest
     needs: pypi
     if: startsWith(github.ref_name, 'v1.')
