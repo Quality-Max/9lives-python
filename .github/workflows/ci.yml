@@ -1,4 +1,4 @@
-# CI for the standalone Quality-Max/9lives repo.
+# CI for the standalone Quality-Max/9lives-python repo.
 name: ci
 
 on:
