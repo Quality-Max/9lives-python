@@ -45,4 +45,4 @@ def test_python_integration_commands_ignore_foreign_9l(tmp_path):
             check=False,
         )
         assert result.returncode == 0
-        assert result.stdout.strip() == "9lives 0.2.1"
+        assert result.stdout.strip() == "9lives 0.2.2"
